@@ -52,7 +52,7 @@ public class Builder : ContentBuilder
         // Examples:
         //
         // Import all content in the Assets folder using the default importer for their file type.
-        // content.Include<WildcardRule>("*");
+        content.Include<WildcardRule>("*");
         //
         // Only copy content from the assets folder rather than build it with the pipeline.
         // content.IncludeCopy<WildcardRule>("*.json");

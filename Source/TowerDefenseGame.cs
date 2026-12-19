@@ -7,6 +7,8 @@ namespace TowerDefenseGame;
 
 public class TowerDefenseGame : Core
 {
+    private Texture2D truckKun;
+
     public TowerDefenseGame() : base("Tower Defense", 1280, 720, false)
     {
     }
@@ -18,6 +20,8 @@ public class TowerDefenseGame : Core
 
     protected override void LoadContent()
     {
+        truckKun = Content.Load<Texture2D>("truck-kun");
+
         base.LoadContent();
     }
 
@@ -36,6 +40,10 @@ public class TowerDefenseGame : Core
     {
         GraphicsDevice.Clear(Color.CornflowerBlue);
         
+        SpriteBatch.Begin();
+        SpriteBatch.Draw(truckKun, Vector2.Zero, Color.White);
+        SpriteBatch.End();
+
         base.Draw(gameTime);
     }
 }
