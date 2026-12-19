@@ -11,5 +11,6 @@ namespace TowerDefenseGame.Constants;
 /// </summary>
 public static class Textures
 {
+    public static string MISSING => "missing-texture";
     public static string TRUCK_KUN => "truck-kun";
 }

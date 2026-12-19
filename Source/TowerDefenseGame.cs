@@ -21,7 +21,7 @@ public class TowerDefenseGame : Core
 
     protected override void LoadContent()
     {
-        TextureCache.LoadContent([Textures.TRUCK_KUN]);
+        TextureCache.SetDefaultTexture(Textures.MISSING);
 
         base.LoadContent();
     }
@@ -41,9 +41,15 @@ public class TowerDefenseGame : Core
     {
         GraphicsDevice.Clear(Color.CornflowerBlue);
         
-        SpriteBatch.Begin();
-        SpriteBatch.Draw(TextureCache.Load(Textures.TRUCK_KUN), Vector2.Zero, Color.White);
-        SpriteBatch.End();
+        IRenderingProfile profile = IRenderingProfile.Builder
+            .Texture(TextureCache.Load(Textures.TRUCK_KUN))
+            .Position(new Vector2(750f, 200f))
+            .Scale(0.5f)
+            .Build();
+
+        Rendering.Begin();
+        Rendering.Draw(profile);
+        Rendering.End();
 
         base.Draw(gameTime);
     }
