@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoEngine;
+using MonoEngine.Common;
 using MonoEngine.Rendering;
 using TowerDefenseGame.Constants;
 
@@ -16,11 +17,16 @@ public class TowerDefenseGame : Core
 
     protected override void Initialize()
     {
+        Logger.Level = Logger.LogLevel.Trace;
+        Logger.PostInfo("Initializing...");
+
         base.Initialize();
     }
 
     protected override void LoadContent()
-    {
+    {   
+        Logger.PostInfo("Loading content...");
+
         TextureCache.SetDefaultTexture(Textures.MISSING);
 
         base.LoadContent();
