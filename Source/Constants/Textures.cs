@@ -2,6 +2,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using MonoEngine.Rendering.Textures;
 
 namespace TowerDefenseGame.Constants;
 
@@ -11,6 +12,6 @@ namespace TowerDefenseGame.Constants;
 /// </summary>
 public static class Textures
 {
-    public static string MISSING => "missing-texture";
-    public static string TRUCK_KUN => "truck-kun";
+    public static TextureProfile MISSING => TextureProfile.Create("missing-texture");
+    public static TextureProfile TRUCK_KUN => TextureProfile.Create("truck-kun");
 }
