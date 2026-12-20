@@ -5,12 +5,15 @@ using Microsoft.Xna.Framework.Input;
 using MonoEngine;
 using MonoEngine.Common;
 using MonoEngine.Rendering;
+using MonoEngine.Input;
 using TowerDefenseGame.Constants;
 
 namespace TowerDefenseGame;
 
 public class TowerDefenseGame : Core
 {
+    private float scale = 1.0f;
+
     public TowerDefenseGame() : base("Tower Defense", 1280, 720, false)
     {
     }
@@ -40,6 +43,10 @@ public class TowerDefenseGame : Core
             Exit();
         }
 
+        Inputs.Update();
+
+        this.scale = 1.0f + (Inputs.Mouse.ScrollWheel * 0.0005f);
+
         base.Update(gameTime);
     }
 
@@ -50,7 +57,7 @@ public class TowerDefenseGame : Core
         IRenderingProfile profile = IRenderingProfile.Builder
             .Texture(TextureCache.Load(Textures.TRUCK_KUN))
             .Position(new Vector2(750f, 200f))
-            .Scale(0.5f)
+            .Scale(this.scale)
             .Build();
 
         Rendering.Begin();
